@@ -1,0 +1,18 @@
+{
+ "period": "102026",
+ "hires": [],
+ "terminations": [
+  {
+   "employee_id": "990043",
+   "confirmed": true,
+   "date": "2026-10-09"
+  }
+ ],
+ "subsidies": [
+  {
+   "employee_id": "990020",
+   "status": "continues"
+  }
+ ],
+ "adjustments": []
+}
