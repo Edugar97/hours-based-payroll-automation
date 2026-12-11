@@ -17,8 +17,8 @@ dependencies = [
     "typer>=0.12",
     "jinja2>=3.1",
     "pdfplumber>=0.11",
-    "reportlab>=4.2",
-    "faker>=30.0",
+    "reportlab==5.1.3",  # pinned: synthetic PDFs must stay byte-identical
+    "faker==40.69.0",  # pinned: synthetic names must stay identical
     "matplotlib>=3.9",
     "playwright>=1.47",
 ]

@@ -43,8 +43,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from payroll_automation.config import Month, Params, catorcena_cuts, catorcena_period  # noqa: E402
-from payroll_automation.filing.workbook import write_book  # noqa: E402
 from payroll_automation.filing.rules import Employee  # noqa: E402
+from payroll_automation.filing.workbook import write_book  # noqa: E402
 from payroll_automation.money import ZERO, pay_for_minutes, round_money  # noqa: E402
 
 rl_config.invariant = 1
@@ -397,7 +397,9 @@ class Generator:
         return rows
 
     # ---------------------------------------------------------------- writers
-    def write_pdf(self, path: Path, kind: str, start: dt.date, end: dt.date, generated: dt.datetime, rows):
+    def write_pdf(self, path: Path, kind: str, start: dt.date, end: dt.date, generated: dt.datetime, rows,
+                  total_delta: Decimal = ZERO):
+        """Write a register PDF. ``total_delta`` alters the printed TOTAL (only used by the tests)."""
         path.parent.mkdir(parents=True, exist_ok=True)
         doc = SimpleDocTemplate(str(path), pagesize=landscape(A4), leftMargin=8 * mm, rightMargin=8 * mm,
                                 topMargin=10 * mm, bottomMargin=10 * mm, title=f"Payroll register {kind}",
@@ -420,6 +422,7 @@ class Generator:
                     totals[c] += v
                 line.append("" if v is None else (f"{v:.2f}" if isinstance(v, Decimal) else str(v)))
             data.append(line)
+        totals["total"] += total_delta
         data.append(["TOTAL", ""] + [f"{totals[c]:.2f}" for c in REGISTER_COLUMNS[2:]])
         widths = [15 * mm, 52 * mm] + [13.2 * mm] * 15
         table = Table(data, colWidths=widths, repeatRows=1)

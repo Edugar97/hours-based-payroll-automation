@@ -20,9 +20,9 @@ from fractions import Fraction
 
 from .config import PRODUCTION_AREAS, Month
 from .erp.activities import MinutesSummary
+from .filing.rules import hours_amount
 from .ingest.registers import Register, RegisterRow
 from .money import ZERO, round_money
-from .filing.rules import hours_amount
 
 PREMIUM_COLUMNS = ("bonus", "night_premium", "vacation_premium")
 

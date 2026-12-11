@@ -92,6 +92,10 @@ class JournalEntry:
         return out
 
 
+def _name(reg: Register) -> str:
+    return reg.path.name if reg.path else ""
+
+
 def entry_net(row: RegisterRow) -> Decimal:
     """Net before advances and without per diem."""
     return row["net_pay"] + row["advances"] - row["per_diem"]
@@ -126,7 +130,7 @@ def lab_entry(reg: Register, month: Month) -> JournalEntry:
     tax = reg.column_sum("income_tax")
     lines = [JournalLine("5102-01", debit=debit, rule="LAB", comment="Wages LAB"), *_credits(tax, debit - tax, "LAB")]
     return JournalEntry("LAB", month.last, f"LAB PAYROLL {month.name} {month.year}", TXN_PAYROLL, lines,
-                        debit, reg.path.name)
+                        debit, _name(reg))
 
 
 def hours_split_entry(reg: Register, key: str, date: dt.date, comment: str) -> JournalEntry:
@@ -143,7 +147,7 @@ def hours_split_entry(reg: Register, key: str, date: dt.date, comment: str) -> J
     tax = reg.column_sum("income_tax")
     total = _source_total(reg)
     lines = _debit_lines(amounts, "Wages") + _credits(tax, total - tax)
-    return JournalEntry(key, date, comment, TXN_PAYROLL, lines, total, reg.path.name, warnings)
+    return JournalEntry(key, date, comment, TXN_PAYROLL, lines, total, _name(reg), warnings)
 
 
 def security_entry(reg: Register, month: Month, area: str) -> JournalEntry:
@@ -151,7 +155,7 @@ def security_entry(reg: Register, month: Month, area: str) -> JournalEntry:
     tax = reg.column_sum("income_tax")
     lines = [JournalLine(WAGE_ACCOUNT[area], debit=total, rule=area, comment=f"Wages {area}"), *_credits(tax, total - tax)]
     return JournalEntry("SECURITY", month.last, f"SECURITY PAYROLL {month.name} {month.year}", TXN_PAYROLL, lines,
-                        total, reg.path.name)
+                        total, _name(reg))
 
 
 def column_weights(row: RegisterRow) -> dict[str, Fraction]:
@@ -182,11 +186,11 @@ def admin_entries(reg: Register, month: Month) -> list[JournalEntry]:
     label = f"{month.name} {month.year}"
     salary = JournalEntry("ADMIN", month.last, f"ADMIN PAYROLL {label}", TXN_PAYROLL,
                           _debit_lines(wages, "Wages") + [JournalLine("2107-01", credit=net, comment="Net pay")],
-                          net, reg.path.name, warnings)
+                          net, _name(reg), warnings)
     tax_entry = JournalEntry("ADMIN_TAX", month.last, f"ADMIN INCOME TAX {label}", TXN_ADMIN_TAX,
                              _debit_lines(taxes, "Income tax") +
                              [JournalLine("2104-03", credit=tax, comment="Income tax withheld")],
-                             tax, reg.path.name)
+                             tax, _name(reg))
     return [salary, tax_entry]
 
 

@@ -203,6 +203,7 @@ def guide_cmd(month: str | None = typer.Option(None, "--month", "-m", help="Mont
 def demo(publish_samples: bool = typer.Option(False, "--publish-samples",
          help="Copy November's outputs to docs/sample-output/."),
          charts: bool = typer.Option(False, "--charts", help="Also redraw docs/img/ charts."),
+         guide: bool = typer.Option(True, "--guide/--no-guide", help="Render the monthly guide PDFs."),
          data_dir: Path = DataOpt, out: Path = OutOpt, params: Path = ParamsOpt):
     """Run October (as-of 2026-11-03) and November (as-of 2026-12-10) end to end with the demo answers."""
     p = Params.load(params)
@@ -210,7 +211,7 @@ def demo(publish_samples: bool = typer.Option(False, "--publish-samples",
     for m, as_of in pipeline.demo_months():
         ctx = Context(m, p, data_dir=data_dir, out_root=out, as_of=as_of,
                       answers=data_dir / m.iso / f"demo_answers_{m.mmyyyy}.json")
-        r = pipeline.run_month(ctx)
+        r = pipeline.run_month(ctx, guide=guide)
         for msg in r.messages:
             typer.echo(msg)
         code = max(code, r.exit_code)

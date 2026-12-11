@@ -134,7 +134,7 @@ def time_saved_chart(out: Path) -> Path:
     _style()
     fig, ax = plt.subplots(figsize=(6.4, 2.2))
     bars = [("Before (manual)", 8, 10, "#666666", "8–10 h"), ("After (estimate)", 1.5, 2, "#257de0", "~1.5–2 h (estimate)")]
-    for i, (label, lo, hi, color, text) in enumerate(reversed(bars)):
+    for i, (_label, lo, hi, color, text) in enumerate(reversed(bars)):
         ax.barh(i, lo, color=color, height=0.5, edgecolor="white")
         ax.barh(i, hi - lo, left=lo, color=color, alpha=0.35, hatch="////", height=0.5, edgecolor="white")
         ax.text(hi + 0.15, i, text, va="center", fontsize=8.5, color=TEXT)
