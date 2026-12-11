@@ -1,0 +1,27 @@
+# Monthly payroll parameters. Every value is editable.
+# Statutory rates as published; verify before any real use (sources in docs/references.md).
+
+company_name: "AgroDemo, S.A. de C.V. (fictitious)"
+min_monthly_wage: 408.80          # USD
+hourly_divisor: 192               # hourly_rate = ROUND(min_monthly_wage / 192, 2) -> 2.13
+spu_daily_hours: 8                # SPU field "Hours" (daily hours, not monthly)
+isss:  {employee_rate: 0.03,   employer_rate: 0.075, base_cap: 1000.00}
+afp:   {employee_rate: 0.0725, employer_rate: 0.0875}
+incaf: {employer_rate: 0.01,   base_cap: 1000.00}
+subsidy_declared_amount: 35.00
+subtract_per_diem: false
+security_area: NUR
+absent_activity: ABSENTEEISM
+attrition_threshold: 0.5          # share of the field-crew median monthly minutes
+admin_split_source: payroll_columns   # or legacy_percentages (pending decision, see docs/business-rules.md)
+fixed_split_rule: {code: MIX01, LAB: 0.10, GRH: 0.30, NUR: 0.60}   # before/after comparison only
+csv_bom: false
+
+# Synthetic employer identity used in the SPU file (fictitious, starts with 99).
+employer_document: "99999999999999"
+employer_isss_number: "999999999"
+workplace_number: "001"
+
+# Any past cut-off date of the 14-day field-crew pay period (catorcena); the
+# calendar repeats every 14 days from here.
+catorcena_anchor_cut: 2026-09-24
