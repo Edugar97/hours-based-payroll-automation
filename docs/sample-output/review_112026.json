@@ -1,0 +1,184 @@
+{
+  "period": "112026",
+  "as_of": "2026-12-10",
+  "last_field_cut_recorded": "2026-10-22",
+  "selected": [
+    {
+      "role": "ERP activity extract",
+      "file": "synthetic/2026-11/inbox/erp_extract_112026.json",
+      "detail": "operator_hours_report 2026-11-01 to 2026-11-30"
+    },
+    {
+      "role": "Administrative Staff register",
+      "file": "synthetic/2026-11/inbox/Admin payroll November 2026.xlsx",
+      "detail": "8 rows; Generated 2026-12-01 10:10"
+    },
+    {
+      "role": "field-crew register to 2026-11-05",
+      "file": "synthetic/2026-11/inbox/Field crew register to 2026-11-05 FINAL (2).pdf",
+      "detail": "SPU (cut-off in month), journal entry; Generated 2026-11-06 16:05"
+    },
+    {
+      "role": "field-crew register to 2026-11-19",
+      "file": "synthetic/2026-11/inbox/Field crew register to 2026-11-19.pdf",
+      "detail": "SPU (cut-off in month), journal entry; Generated 2026-11-20 16:05"
+    },
+    {
+      "role": "field-crew register to 2026-12-03",
+      "file": "synthetic/2026-12/inbox/Field crew register to 2026-12-03.pdf",
+      "detail": "journal entry; Generated 2026-12-04 16:05"
+    },
+    {
+      "role": "Greenhouse & Nursery Operators register",
+      "file": "synthetic/2026-11/inbox/Greenhouse and nursery payroll November 2026.pdf",
+      "detail": "8 rows; Generated 2026-12-01 09:17"
+    },
+    {
+      "role": "LAB Operators register",
+      "file": "synthetic/2026-11/inbox/LAB operators payroll November 2026.pdf",
+      "detail": "19 rows; Generated 2026-12-01 09:10"
+    },
+    {
+      "role": "Security Staff register",
+      "file": "synthetic/2026-11/inbox/Security payroll November 2026.xlsx",
+      "detail": "2 rows; Generated 2026-12-01 10:10"
+    }
+  ],
+  "discarded": [
+    {
+      "file": "synthetic/2026-11/inbox/LAB operators payroll (copy).pdf",
+      "reason": "LAB Operators register for 2026-10-01 to 2026-10-31, not 2026-11-01 to 2026-11-30"
+    },
+    {
+      "file": "synthetic/2026-11/inbox/Field crew register to 2026-11-05 FINAL.pdf",
+      "reason": "older version (Generated 2026-11-06 07:42); used Field crew register to 2026-11-05 FINAL (2).pdf (Generated 2026-11-06 16:05)"
+    },
+    {
+      "file": "synthetic/2026-11/inbox/activities_export_112026.xlsx",
+      "reason": "legacy activity export is stale: 4 operators differ from the ERP; the ERP is used (validation 4)"
+    }
+  ],
+  "warnings": [
+    "Admin payroll November 2026.xlsx: the TOTAL block uses fixed ranges that leave out data rows (13 columns, e.g. LAB: =SUM(D7:D13) covers rows 7-13, data rows are 7-14). Downstream steps use every row.",
+    "Admin payroll November 2026.xlsx: 990063 Luz Minerva Razo Casárez: legacy cost centre ADM differs from the area columns (NUR); the columns are used",
+    "legacy activity export differs from the ERP for 4 operators; discarded, ERP minutes used"
+  ],
+  "errors": [],
+  "decisions": [
+    "990061 Uriel Manuel Galarza Tirado: legacy split ADM 50%/LAB 50% differs from the register columns ADM 100%; applied admin_split_source=payroll_columns",
+    "990062 Felipe Jacinto Ozuna Niño: legacy split GRH 30%/LAB 30%/NUR 40% differs from the register columns GRH 30%/LAB 40%/NUR 30%; applied admin_split_source=payroll_columns"
+  ],
+  "notes": [
+    "Field crew register to 2026-11-05: 2 versions found, used the latest Generated"
+  ],
+  "exit_code": 0,
+  "proposals": [
+    {
+      "type": "HIRE",
+      "employee_id": "990068",
+      "name": "Jesús Serrano",
+      "detail": "hire on 2026-11-16 (ADMIN); not in last month's book",
+      "proposed": {
+        "hire_date": "2026-11-16",
+        "group": "ADMIN",
+        "base_salary": "600",
+        "code2": "08"
+      },
+      "needs_answer": "ISSS number (9 digits) and pension institution (COF or MAX)"
+    },
+    {
+      "type": "ADJUSTMENT",
+      "employee_id": "990068",
+      "name": "Jesús Serrano",
+      "detail": "mid-month hire: 15 days from 2026-11-16",
+      "proposed": {
+        "days": 15,
+        "code1": "05"
+      },
+      "needs_answer": "confirm days and code 05"
+    },
+    {
+      "type": "TERMINATION",
+      "employee_id": "990038",
+      "name": "Conchita Mayte Caraballo Lugo",
+      "detail": "probable termination: 4926 min < 0.5 x crew median (12193.5 min); last activity 2026-11-12",
+      "proposed": {
+        "date": "2026-11-12",
+        "code2": "07"
+      },
+      "needs_answer": "confirm termination and date"
+    },
+    {
+      "type": "SUBSIDY",
+      "employee_id": "990020",
+      "name": "Juana Estela Valdés Gaona de Meléndez",
+      "detail": "ISSS subsidy active last month",
+      "proposed": {
+        "status": "continues",
+        "code1": "12",
+        "amount": "35.00"
+      },
+      "needs_answer": "starts, continues or ends"
+    }
+  ],
+  "confirmed": {
+    "period": "112026",
+    "hires": [
+      {
+        "employee_id": "990068",
+        "isss_number": "991005458",
+        "institution": "MAX",
+        "hire_date": "2026-11-16"
+      }
+    ],
+    "terminations": [
+      {
+        "employee_id": "990038",
+        "date": "2026-11-12"
+      }
+    ],
+    "subsidies": [
+      {
+        "employee_id": "990020",
+        "status": "continues"
+      }
+    ],
+    "adjustments": [
+      "990068"
+    ],
+    "pending": []
+  },
+  "activity_check": {
+    "erp_rows": 2003,
+    "differences_vs_export": [
+      {
+        "employee_id": "990009",
+        "operator": "Eugenia Cecilia Galván Miramontes",
+        "erp_minutes": 11043,
+        "export_minutes": 11103,
+        "difference": -60
+      },
+      {
+        "employee_id": "990031",
+        "operator": "Alvaro César Corral Crespo",
+        "erp_minutes": 12300,
+        "export_minutes": 12335,
+        "difference": -35
+      },
+      {
+        "employee_id": "990042",
+        "operator": "Adán César Naranjo Maldonado",
+        "erp_minutes": 12183,
+        "export_minutes": 12153,
+        "difference": 30
+      },
+      {
+        "employee_id": "990052",
+        "operator": "Renato Cristian Cazares Roldán",
+        "erp_minutes": 12217,
+        "export_minutes": 12187,
+        "difference": 30
+      }
+    ]
+  }
+}

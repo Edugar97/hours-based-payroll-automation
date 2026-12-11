@@ -1,0 +1,142 @@
+{
+  "period": "112026",
+  "last_field_cut": "2026-12-03",
+  "entries": [
+    {
+      "key": "LAB",
+      "date": "2026-11-30",
+      "comment": "LAB PAYROLL NOVEMBER 2026",
+      "txn_code": "3",
+      "total": "7571.20",
+      "balanced": true,
+      "matches_register": true,
+      "source": "LAB operators payroll November 2026.pdf",
+      "by_area": {
+        "LAB": "7571.20"
+      },
+      "warnings": []
+    },
+    {
+      "key": "GNO",
+      "date": "2026-11-30",
+      "comment": "GREENHOUSE & NURSERY PAYROLL NOVEMBER 2026",
+      "txn_code": "3",
+      "total": "3704.97",
+      "balanced": true,
+      "matches_register": true,
+      "source": "Greenhouse and nursery payroll November 2026.pdf",
+      "by_area": {
+        "LAB": "337.48",
+        "GRH": "1754.15",
+        "NUR": "1613.34"
+      },
+      "warnings": [
+        "Greenhouse & Nursery Operators register 2026-11: 990025 Estefanía Carlota Gurule Valentín has no printed hours; split with the hours of the whole register"
+      ]
+    },
+    {
+      "key": "SECURITY",
+      "date": "2026-11-30",
+      "comment": "SECURITY PAYROLL NOVEMBER 2026",
+      "txn_code": "3",
+      "total": "752.82",
+      "balanced": true,
+      "matches_register": true,
+      "source": "Security payroll November 2026.xlsx",
+      "by_area": {
+        "NUR": "752.82"
+      },
+      "warnings": []
+    },
+    {
+      "key": "ADMIN",
+      "date": "2026-11-30",
+      "comment": "ADMIN PAYROLL NOVEMBER 2026",
+      "txn_code": "3",
+      "total": "5707.28",
+      "balanced": true,
+      "matches_register": true,
+      "source": "Admin payroll November 2026.xlsx",
+      "by_area": {
+        "LAB": "1232.68",
+        "GRH": "351.28",
+        "NUR": "970.19",
+        "ADM": "1660.53",
+        "SAL": "1492.60"
+      },
+      "warnings": []
+    },
+    {
+      "key": "ADMIN_TAX",
+      "date": "2026-11-30",
+      "comment": "ADMIN INCOME TAX NOVEMBER 2026",
+      "txn_code": "11",
+      "total": "369.20",
+      "balanced": true,
+      "matches_register": true,
+      "source": "Admin payroll November 2026.xlsx",
+      "by_area": {
+        "LAB": "101.02",
+        "GRH": "43.18",
+        "NUR": "70.47",
+        "ADM": "71.64",
+        "SAL": "82.89"
+      },
+      "warnings": []
+    },
+    {
+      "key": "FIELD_2026-11-05",
+      "date": "2026-11-05",
+      "comment": "FIELD CREW PAYROLL TO 2026-11-05",
+      "txn_code": "3",
+      "total": "2940.22",
+      "balanced": true,
+      "matches_register": true,
+      "source": "Field crew register to 2026-11-05 FINAL (2).pdf",
+      "by_area": {
+        "LAB": "227.16",
+        "GRH": "1164.93",
+        "NUR": "1548.13"
+      },
+      "warnings": []
+    },
+    {
+      "key": "FIELD_2026-11-19",
+      "date": "2026-11-19",
+      "comment": "FIELD CREW PAYROLL TO 2026-11-19",
+      "txn_code": "3",
+      "total": "2959.48",
+      "balanced": true,
+      "matches_register": true,
+      "source": "Field crew register to 2026-11-19.pdf",
+      "by_area": {
+        "LAB": "773.14",
+        "GRH": "1222.43",
+        "NUR": "963.91"
+      },
+      "warnings": []
+    },
+    {
+      "key": "FIELD_2026-12-03",
+      "date": "2026-12-03",
+      "comment": "FIELD CREW PAYROLL TO 2026-12-03",
+      "txn_code": "3",
+      "total": "2825.13",
+      "balanced": true,
+      "matches_register": true,
+      "source": "Field crew register to 2026-12-03.pdf",
+      "by_area": {
+        "LAB": "277.77",
+        "GRH": "873.14",
+        "NUR": "1674.22"
+      },
+      "warnings": []
+    }
+  ],
+  "count": 8,
+  "status": "OK",
+  "problems": [],
+  "warnings": [
+    "Greenhouse & Nursery Operators register 2026-11: 990025 Estefanía Carlota Gurule Valentín has no printed hours; split with the hours of the whole register"
+  ]
+}

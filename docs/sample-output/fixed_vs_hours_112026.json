@@ -1,0 +1,153 @@
+{
+  "period": "112026",
+  "comparison": [
+    {
+      "entry": "GNO",
+      "comment": "GREENHOUSE & NURSERY PAYROLL NOVEMBER 2026",
+      "date": "2026-11-30",
+      "total": "3704.97",
+      "fixed_rule": "MIX01",
+      "areas": [
+        {
+          "area": "LAB",
+          "fixed_pct": "10.00",
+          "hours_pct": "9.11",
+          "difference_points": "-0.89",
+          "fixed_usd": "370.50",
+          "hours_usd": "337.48",
+          "difference_usd": "-33.02"
+        },
+        {
+          "area": "GRH",
+          "fixed_pct": "30.00",
+          "hours_pct": "47.35",
+          "difference_points": "17.35",
+          "fixed_usd": "1111.49",
+          "hours_usd": "1754.15",
+          "difference_usd": "642.66"
+        },
+        {
+          "area": "NUR",
+          "fixed_pct": "60.00",
+          "hours_pct": "43.55",
+          "difference_points": "-16.45",
+          "fixed_usd": "2222.98",
+          "hours_usd": "1613.34",
+          "difference_usd": "-609.64"
+        }
+      ],
+      "max_abs_difference_points": "17.35"
+    },
+    {
+      "entry": "FIELD_2026-11-05",
+      "comment": "FIELD CREW PAYROLL TO 2026-11-05",
+      "date": "2026-11-05",
+      "total": "2940.22",
+      "fixed_rule": "MIX01",
+      "areas": [
+        {
+          "area": "LAB",
+          "fixed_pct": "10.00",
+          "hours_pct": "7.73",
+          "difference_points": "-2.27",
+          "fixed_usd": "294.02",
+          "hours_usd": "227.16",
+          "difference_usd": "-66.86"
+        },
+        {
+          "area": "GRH",
+          "fixed_pct": "30.00",
+          "hours_pct": "39.62",
+          "difference_points": "9.62",
+          "fixed_usd": "882.07",
+          "hours_usd": "1164.93",
+          "difference_usd": "282.86"
+        },
+        {
+          "area": "NUR",
+          "fixed_pct": "60.00",
+          "hours_pct": "52.65",
+          "difference_points": "-7.35",
+          "fixed_usd": "1764.13",
+          "hours_usd": "1548.13",
+          "difference_usd": "-216.00"
+        }
+      ],
+      "max_abs_difference_points": "9.62"
+    },
+    {
+      "entry": "FIELD_2026-11-19",
+      "comment": "FIELD CREW PAYROLL TO 2026-11-19",
+      "date": "2026-11-19",
+      "total": "2959.48",
+      "fixed_rule": "MIX01",
+      "areas": [
+        {
+          "area": "LAB",
+          "fixed_pct": "10.00",
+          "hours_pct": "26.12",
+          "difference_points": "16.12",
+          "fixed_usd": "295.95",
+          "hours_usd": "773.14",
+          "difference_usd": "477.19"
+        },
+        {
+          "area": "GRH",
+          "fixed_pct": "30.00",
+          "hours_pct": "41.31",
+          "difference_points": "11.31",
+          "fixed_usd": "887.84",
+          "hours_usd": "1222.43",
+          "difference_usd": "334.59"
+        },
+        {
+          "area": "NUR",
+          "fixed_pct": "60.00",
+          "hours_pct": "32.57",
+          "difference_points": "-27.43",
+          "fixed_usd": "1775.69",
+          "hours_usd": "963.91",
+          "difference_usd": "-811.78"
+        }
+      ],
+      "max_abs_difference_points": "27.43"
+    },
+    {
+      "entry": "FIELD_2026-12-03",
+      "comment": "FIELD CREW PAYROLL TO 2026-12-03",
+      "date": "2026-12-03",
+      "total": "2825.13",
+      "fixed_rule": "MIX01",
+      "areas": [
+        {
+          "area": "LAB",
+          "fixed_pct": "10.00",
+          "hours_pct": "9.83",
+          "difference_points": "-0.17",
+          "fixed_usd": "282.51",
+          "hours_usd": "277.77",
+          "difference_usd": "-4.74"
+        },
+        {
+          "area": "GRH",
+          "fixed_pct": "30.00",
+          "hours_pct": "30.91",
+          "difference_points": "0.91",
+          "fixed_usd": "847.54",
+          "hours_usd": "873.14",
+          "difference_usd": "25.60"
+        },
+        {
+          "area": "NUR",
+          "fixed_pct": "60.00",
+          "hours_pct": "59.26",
+          "difference_points": "-0.74",
+          "fixed_usd": "1695.08",
+          "hours_usd": "1674.22",
+          "difference_usd": "-20.86"
+        }
+      ],
+      "max_abs_difference_points": "0.91"
+    }
+  ]
+}

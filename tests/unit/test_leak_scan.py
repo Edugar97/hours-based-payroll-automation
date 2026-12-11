@@ -10,8 +10,10 @@ spec.loader.exec_module(leak_scan)
 
 
 @pytest.mark.parametrize("line", [
-    "contact: someone@contoso.com", "tel +503 2222-3333", "nit 06141234567890", "isss 123456789",
-    "C:" + "\\" + "Users" + "\\" + "someone", "host 192.168.1.20", "server intranet.local",
+    # samples are concatenated so this file does not trip the scan itself
+    "contact: someone" + "@" + "contoso.com", "tel +5" + "03 2222" + "-3333", "nit 0614" + "1234567890",
+    "isss 1234" + "56789", "C:" + "\\" + "Users" + "\\" + "someone", "host 192.16" + "8.1.20",
+    "server intranet" + ".local",
 ])
 def test_generic_patterns_are_caught(line):
     assert leak_scan.scan_text("t", line, [])

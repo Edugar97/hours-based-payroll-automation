@@ -1,0 +1,27 @@
+{
+  "period": "112026",
+  "hires": [
+    {
+      "employee_id": "990068",
+      "isss_number": "991005458",
+      "institution": "MAX",
+      "hire_date": "2026-11-16"
+    }
+  ],
+  "terminations": [
+    {
+      "employee_id": "990038",
+      "date": "2026-11-12"
+    }
+  ],
+  "subsidies": [
+    {
+      "employee_id": "990020",
+      "status": "continues"
+    }
+  ],
+  "adjustments": [
+    "990068"
+  ],
+  "pending": []
+}

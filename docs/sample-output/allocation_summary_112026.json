@@ -1,0 +1,163 @@
+{
+  "period": "112026",
+  "status": "OK",
+  "admin_split_source": "payroll_columns",
+  "bases": {
+    "ISSS": {
+      "LAB": "10904.54",
+      "GRH": "4154.67",
+      "NUR": "6246.45",
+      "SAL": "1755.42",
+      "ADM": "1930.00"
+    },
+    "INCAF": {
+      "LAB": "10904.54",
+      "GRH": "4154.67",
+      "NUR": "6246.45",
+      "SAL": "1755.42",
+      "ADM": "1930.00"
+    },
+    "AFP_COF": {
+      "LAB": "6642.21",
+      "GRH": "2868.12",
+      "NUR": "4676.64",
+      "SAL": "1755.42",
+      "ADM": "980.00"
+    },
+    "AFP_MAX": {
+      "LAB": "4477.33",
+      "GRH": "1421.54",
+      "NUR": "1704.81",
+      "ADM": "950.00"
+    }
+  },
+  "amounts": {
+    "ISSS": {
+      "LAB": "1145.01",
+      "GRH": "436.25",
+      "NUR": "655.89",
+      "SAL": "184.32",
+      "ADM": "202.66"
+    },
+    "INCAF": {
+      "LAB": "109.07",
+      "GRH": "41.55",
+      "NUR": "62.47",
+      "SAL": "17.56",
+      "ADM": "19.30"
+    },
+    "AFP_COF": {
+      "LAB": "1061.76",
+      "GRH": "458.47",
+      "NUR": "747.57",
+      "SAL": "280.61",
+      "ADM": "156.65"
+    },
+    "AFP_MAX": {
+      "LAB": "716.39",
+      "GRH": "227.45",
+      "NUR": "272.78",
+      "ADM": "152.00"
+    }
+  },
+  "totals": {
+    "ISSS": "2624.13",
+    "INCAF": "249.95",
+    "AFP_COF": "2705.06",
+    "AFP_MAX": "1368.62"
+  },
+  "entry": {
+    "key": "CONTRIBUTIONS",
+    "date": "2026-11-30",
+    "comment": "ISSS AFP INCAF NOVEMBER 2026",
+    "txn_code": "3",
+    "total": "6947.76",
+    "balanced": true,
+    "matches_register": true,
+    "source": "portal detail",
+    "by_area": {
+      "LAB": "3032.23",
+      "GRH": "1163.72",
+      "NUR": "1738.71",
+      "SAL": "482.49",
+      "ADM": "530.61"
+    },
+    "warnings": [],
+    "debit": "6947.76",
+    "credit": "6947.76",
+    "lines": [
+      {
+        "account": "5102-02",
+        "name": "Production labor - social security",
+        "debit": "3032.23",
+        "credit": "0.00",
+        "rule": "LAB"
+      },
+      {
+        "account": "5102-02",
+        "name": "Production labor - social security",
+        "debit": "1163.72",
+        "credit": "0.00",
+        "rule": "GRH"
+      },
+      {
+        "account": "5102-02",
+        "name": "Production labor - social security",
+        "debit": "1738.71",
+        "credit": "0.00",
+        "rule": "NUR"
+      },
+      {
+        "account": "6102-02",
+        "name": "Sales - social security",
+        "debit": "482.49",
+        "credit": "0.00",
+        "rule": "SAL"
+      },
+      {
+        "account": "6101-02",
+        "name": "Administrative - social security",
+        "debit": "530.61",
+        "credit": "0.00",
+        "rule": "ADM"
+      },
+      {
+        "account": "2105-01",
+        "name": "ISSS & INCAF payable",
+        "debit": "0.00",
+        "credit": "2874.08",
+        "rule": ""
+      },
+      {
+        "account": "2105-02",
+        "name": "AFP Confia payable",
+        "debit": "0.00",
+        "credit": "2705.06",
+        "rule": ""
+      },
+      {
+        "account": "2105-03",
+        "name": "AFP Crecer payable",
+        "debit": "0.00",
+        "credit": "1368.62",
+        "rule": ""
+      }
+    ]
+  },
+  "entry_matches_detail": true,
+  "reconciliation": [],
+  "review": [],
+  "decisions": [
+    "990061 Uriel Manuel Galarza Tirado: legacy split ADM 50%/LAB 50% differs from the register columns ADM 100%; applied admin_split_source=payroll_columns",
+    "990062 Felipe Jacinto Ozuna Niño: legacy split GRH 30%/LAB 30%/NUR 40% differs from the register columns GRH 30%/LAB 40%/NUR 30%; applied admin_split_source=payroll_columns"
+  ],
+  "weight_sources": {
+    "ERP minutes": 39,
+    "legacy percentages": 1,
+    "register columns": 10
+  },
+  "weight_notes": [
+    "990020 Juana Estela Valdés Gaona de Meléndez: Maternity leave: no activity minutes; split kept from her last month of work",
+    "990068 Jesús Arturo Serrano Granados: not in the legacy table"
+  ]
+}
