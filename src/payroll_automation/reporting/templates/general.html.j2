@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Monthly payroll close: process guide</title>
+<style>{% include "base.css.j2" %}</style>
+</head>
+<body>
+<header class="cover">
+  <div class="eyebrow">Process guide · synthetic example</div>
+  <h1>Monthly payroll close, step by step</h1>
+  <div class="meta">{{ company }} · who does what, and what the system checks</div>
+</header>
+
+<h2>1. What the close produces</h2>
+<ul class="tight">
+  <li>The social-security filing (ISSS/AFP) for the Single Payroll System (SPU): <span class="mono">MMYYYY.csv</span> and a book with Excel formulas.</li>
+  <li>The allocation of ISSS, AFP and INCAF by area, with the per-person detail the portal returns.</li>
+  <li>One SAP Business One journal entry per payroll register, with single-area distribution rules.</li>
+  <li>A monthly guide (PDF) with the files used, the changes, the controls and the decisions pending.</li>
+</ul>
+
+<h2>2. Steps</h2>
+<table><tr><th>#</th><th>Step</th><th>Who</th><th>Command</th></tr>
+<tr><td>1</td><td>Pick and validate the input files of the month</td><td>System</td><td class="mono">payroll discover</td></tr>
+<tr><td>2</td><td>Read minute-exact activity from the ERP (read-only) and check the legacy export</td><td>System</td><td class="mono">payroll extract-activities --validate</td></tr>
+<tr><td>3</td><td>Propose hires, terminations, subsidies and adjustments</td><td>System</td><td class="mono">payroll changes</td></tr>
+<tr><td>4</td><td>Answer the proposals (affiliation of hires, confirm terminations and subsidies)</td><td><b>Person</b></td><td class="mono">changes_confirmed.json</td></tr>
+<tr><td>5</td><td>Build the SPU file and the book; verify independently</td><td>System</td><td class="mono">payroll build-filing</td></tr>
+<tr><td>6</td><td>Upload the file to the SPU portal and download the detail</td><td><b>Person</b></td><td>portal</td></tr>
+<tr><td>7</td><td>Allocate contributions by area and reconcile with the portal</td><td>System</td><td class="mono">payroll allocate</td></tr>
+<tr><td>8</td><td>Build the payroll journal entries</td><td>System</td><td class="mono">payroll journal-entries</td></tr>
+<tr><td>9</td><td>Review allocation and entries; record them in the ERP</td><td><b>Person</b></td><td>ERP</td></tr>
+<tr><td>10</td><td>Write the monthly guide</td><td>System</td><td class="mono">payroll guide</td></tr>
+</table>
+
+<h2>3. How each group is declared</h2>
+<table><tr><th>Group</th><th>Method</th><th>Declared amount</th></tr>
+<tr><td>{{ group_label.LAB }}; {{ group_label.GNO }}</td><td class="mono">PAYROLL</td><td>Sum of the <span class="mono">total</span> column of their monthly registers, per diem included.</td></tr>
+<tr><td>{{ group_label.FIELD }}</td><td class="mono">HOURS</td><td>Calendar-month minutes from the ERP (no absences) × hourly rate ÷ 60, plus bonus, night premium and vacation premium of the 14-day periods whose cut-off falls in the month.</td></tr>
+<tr><td>{{ group_label.ADMIN }}; {{ group_label.SECURITY }}</td><td class="mono">ADMIN</td><td>Salary = sum of the area columns; additional pay = bonus + commission.</td></tr>
+<tr><td>ISSS subsidy</td><td class="mono">SUBSIDY</td><td>35.00, codes 12 and 00, full month.</td></tr>
+</table>
+
+<h2>4. Observation codes</h2>
+<table><tr><th>Code</th><th>Meaning</th></tr>
+{% for c, name in codes.items() %}<tr><td class="mono">{{ c }}</td><td>{{ name }}</td></tr>{% endfor %}
+</table>
+
+<h2>5. Exit codes</h2>
+<p><span class="mono">0</span> OK · <span class="mono">2</span> stop for human review (the reason is in the review JSON) · <span class="mono">1</span> unexpected error.</p>
+<div class="box small">Nothing is ever invented: a hire without ISSS number or pension institution goes out as <span class="mono">000000000</span> and the filing stays BLOCKED until HR provides it.</div>
+</body>
+</html>

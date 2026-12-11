@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payroll close guide {{ month.mmyyyy }}</title>
+<style>{% include "base.css.j2" %}</style>
+</head>
+<body>
+{% set chip = {"OK": "ok", "REVIEW": "review", "BLOCKED": "blocked"} %}
+<header class="cover">
+  <div class="eyebrow">Monthly payroll close · synthetic data</div>
+  <h1>{{ month_label }} — social-security filing, allocation and journal entries</h1>
+  <div class="meta">{{ company }} · period {{ month.mmyyyy }} · as-of {{ review.as_of }} ·
+    overall <span class="chip {{ chip[status] }} status-{{ chip[status] }}">{{ status }}</span></div>
+</header>
+
+<h2>1. Summary</h2>
+<div class="kpis">
+  <div class="kpi"><div class="label">SPU lines</div><div class="value">{{ filing.lines }}</div>
+    <div class="sub">{% for g, n in filing.by_group.items() %}{{ group_label[g] }} {{ n }}{% if not loop.last %} · {% endif %}{% endfor %}</div></div>
+  <div class="kpi"><div class="label">Salary + additional pay</div><div class="value">{{ filing.declared | money }}</div>
+    <div class="sub">salary {{ filing.salary | money }} · additional {{ filing.additional_pay | money }}</div></div>
+  <div class="kpi"><div class="label">ISSS · AFP · INCAF</div><div class="value">{{ alloc.entry.debit | money }}</div>
+    <div class="sub">allocated to {{ alloc_rows | length }} areas</div></div>
+  <div class="kpi"><div class="label">Journal entries</div><div class="value">{{ journal.count }}</div>
+    <div class="sub">single-area distribution rules</div></div>
+</div>
+<p class="muted small">Files: <span class="mono">{{ filing.csv }}</span> (SPU upload) · <span class="mono">{{ filing.book }}</span> (book with formulas).
+  Hourly rate for field crew: <span class="mono">{{ filing.hourly_rate }}</span>. Observation codes used:
+  {% for c, n in filing.codes.items() %}<span class="mono">{{ c }}</span> {{ codes[c] | lower }} ({{ n }}){% if not loop.last %}, {% endif %}{% endfor %}.</p>
+
+<h2>2. Input files</h2>
+<h3>Chosen</h3>
+<table><tr><th>Role</th><th>File</th><th>Detail</th></tr>
+{% for s in review.selected %}<tr><td>{{ s.role }}</td><td class="mono small">{{ s.file.split('/')[-1] }}</td><td class="small">{{ s.detail }}</td></tr>{% endfor %}
+</table>
+<h3>Discarded</h3>
+{% if review.discarded %}<table><tr><th>File</th><th>Reason</th></tr>
+{% for s in review.discarded %}<tr><td class="mono small">{{ s.file.split('/')[-1] }}</td><td class="small">{{ s.reason }}</td></tr>{% endfor %}
+</table>{% else %}<p class="muted">None.</p>{% endif %}
+
+<h2>3. Changes (proposed by the system, confirmed by a person)</h2>
+{% if review.proposals %}<table><tr><th>Type</th><th>Employee</th><th>Detail</th><th>Confirmed</th></tr>
+{% for p in review.proposals %}
+{% set conf = review.confirmed %}
+<tr><td>{{ p.type }}</td><td class="small">{{ p.employee_id }} {{ p.name }}</td><td class="small">{{ p.detail }}</td>
+<td class="small">{% if p.type in ("HIRE", "AFFILIATION") %}{% for h in conf.hires if h.employee_id == p.employee_id %}ISSS <span class="mono">{{ h.isss_number }}</span> · {{ h.institution or "—" }}{% endfor %}
+{% elif p.type == "TERMINATION" %}{% for t in conf.terminations if t.employee_id == p.employee_id %}code 07 on {{ t.date }}{% else %}not confirmed{% endfor %}
+{% elif p.type == "SUBSIDY" %}{% for s in conf.subsidies if s.employee_id == p.employee_id %}{{ s.status }} (code 12){% endfor %}
+{% elif p.type == "ADJUSTMENT" %}{% if p.employee_id in conf.adjustments %}yes ({{ p.proposed.days }} days, code 05){% else %}not confirmed{% endif %}{% endif %}</td></tr>
+{% endfor %}</table>{% else %}<p class="muted">No changes this month.</p>{% endif %}
+{% if filing.excluded %}<p class="small muted">Not declared (informative): {% for x in filing.excluded %}{{ x.employee_id }} {{ x.name }}{% if not loop.last %}; {% endif %}{% endfor %}.</p>{% endif %}
+
+<h2>4. Controls</h2>
+<table><tr><th>Control</th><th>Result</th><th>Detail</th></tr>
+{% for name, ok, detail in controls %}<tr><td>{{ name }}</td><td>{% if ok is none %}<span class="chip skipped">SKIPPED</span>{% elif ok %}<span class="chip ok status-ok">OK</span>{% else %}<span class="chip review status-review">REVIEW</span>{% endif %}</td><td class="small">{{ detail }}</td></tr>{% endfor %}
+</table>
+
+<h2>5. Allocation of ISSS, AFP and INCAF</h2>
+<p class="small muted">Weights: {% for s, n in alloc.weight_sources.items() %}{{ s }} {{ n }}{% if not loop.last %} · {% endif %}{% endfor %}. Admin split source: <span class="mono">{{ alloc.admin_split_source }}</span>.</p>
+<table><tr><th>Area</th><th class="num">ISSS</th><th class="num">INCAF</th><th class="num">AFP Confía</th><th class="num">AFP Crecer</th><th class="num">Total</th><th>Share</th></tr>
+{% for r in alloc_rows %}<tr><td><span class="swatch" style="background:{{ area_colors[r.area] }}"></span>{{ r.area }} · {{ r.name }}</td>
+<td class="num">{{ r.ISSS | money }}</td><td class="num">{{ r.INCAF | money }}</td><td class="num">{{ r.AFP_COF | money }}</td><td class="num">{{ r.AFP_MAX | money }}</td><td class="num">{{ r.total | money }}</td>
+<td><div class="bar"><span style="width:{{ (r.total|float / alloc.entry.debit|float * 100)|round(1) }}%;background:{{ area_colors[r.area] }}"></span></div></td></tr>{% endfor %}
+<tr class="total"><td>Portal detail total</td><td class="num">{{ alloc.totals.ISSS | money }}</td><td class="num">{{ alloc.totals.INCAF | money }}</td><td class="num">{{ alloc.totals.AFP_COF | money }}</td><td class="num">{{ alloc.totals.AFP_MAX | money }}</td><td class="num">{{ alloc.entry.debit | money }}</td><td></td></tr>
+</table>
+<h3>Contributions entry · {{ alloc.entry.comment }}</h3>
+<table><tr><th>Account</th><th>Name</th><th>Rule</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+{% for l in alloc.entry.lines %}<tr><td class="mono">{{ l.account }}</td><td>{{ l.name }}</td><td class="mono">{{ l.rule }}</td><td class="num">{% if l.debit != "0.00" and l.debit != "0" %}{{ l.debit | money }}{% endif %}</td><td class="num">{% if l.credit != "0.00" and l.credit != "0" %}{{ l.credit | money }}{% endif %}</td></tr>{% endfor %}
+<tr class="total"><td colspan="3">Total</td><td class="num">{{ alloc.entry.debit | money }}</td><td class="num">{{ alloc.entry.credit | money }}</td></tr>
+</table>
+
+<h2>6. Payroll journal entries</h2>
+<table><tr><th>Date</th><th>Comment</th><th>Txn</th><th class="num">Total</th><th>By area</th><th>Check</th></tr>
+{% for e in journal.entries %}<tr><td class="date small">{{ e.date }}</td><td class="small">{{ e.comment }}</td><td class="mono">{{ e.txn_code }}</td><td class="num">{{ e.total | money }}</td>
+<td><div class="bar">{% for a, v in e.by_area.items() %}<span title="{{ a }}" style="width:{{ (v|float / e.total|float * 100)|round(1) }}%;background:{{ area_colors[a] }}"></span>{% endfor %}</div>
+<div class="small muted">{% for a, v in e.by_area.items() %}{{ a }} {{ (v|float / e.total|float * 100)|round(0)|int }}%{% if not loop.last %} · {% endif %}{% endfor %}</div></td>
+<td>{% if e.balanced and e.matches_register %}<span class="chip ok status-ok">OK</span>{% else %}<span class="chip review status-review">REVIEW</span>{% endif %}</td></tr>{% endfor %}
+</table>
+<p class="small muted">Last field-crew period recorded: {{ journal.last_field_cut }}. Entries carry net pay + income tax; employee ISSS and AFP enter through the contributions entry.</p>
+
+<h2>7. Warnings</h2>
+{% if warnings %}<ul class="tight small">{% for w in warnings %}<li>{{ w }}</li>{% endfor %}</ul>{% else %}<p class="muted">None.</p>{% endif %}
+
+<h2>8. Decisions needed</h2>
+{% if decisions or pending %}<div class="box warn small"><ul class="tight">{% for d in decisions %}<li>{{ d }}</li>{% endfor %}{% for d in pending %}<li>{{ d }}</li>{% endfor %}</ul></div>{% else %}<p class="muted">None.</p>{% endif %}
+
+<h2>9. Uploaded to the portal</h2>
+{% if uploaded %}<div class="box small">{{ uploaded }}</div>{% else %}<p class="muted small">Pending: a person uploads <span class="mono">{{ filing.csv }}</span> to the SPU portal and records the journal entries in the ERP. Nothing is uploaded or posted automatically.</p>{% endif %}
+</body>
+</html>
